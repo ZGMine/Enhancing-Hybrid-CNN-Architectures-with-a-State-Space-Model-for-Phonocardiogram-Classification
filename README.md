@@ -1,6 +1,6 @@
 # Enhancing Hybrid CNN Architectures with a State Space Model for Phonocardiogram Classification
 
-Academic research project completed for the Master M2 I2A module **Optimisation et techniques avancées pour l'apprentissage automatique** at **Université Paris 8** (Oualid, Julien, Aurélien).
+Academic research project completed for the Master M2 I2A module **Optimisation et techniques avancées pour l'apprentissage automatique** at **Université Paris 8** (Oualid Ghalem, Julien Angenard, Aurélien Blanco).
 
 We revisit the **PhysioNet/CinC Challenge 2016** heart sound (phonocardiogram, PCG) benchmark ten years on under strict parameter frugality. After exploring three architectural paradigms in parallel—compact 2D-CNNs, full/linear-complexity Transformers, and diagonal State Space Models (SSMs)—we propose a **Micro Gated Multimodal Hybrid** that pairs a **674-parameter 1D diagonal SSM** with **1,012-parameter 2D spectral CNNs** (`MFCC`, `LOG-MEL`, `MEL`) through an input-conditioned **Gated MLP router** (`274–552` parameters).
 
@@ -15,7 +15,7 @@ We revisit the **PhysioNet/CinC Challenge 2016** heart sound (phonocardiogram, P
 - **Ultra-Lightweight Winner (`SSM_MFCC`):** At just **1,960 trainable parameters** (`<2 KB` in `int8`) and **0.643 ms/recording** inference latency, `SSM_MFCC` achieves **88.27 ± 0.63% Held-Out Test MAcc** (`89.20%` Sensitivity, `87.34%` Specificity, `87.72%` Accuracy, `-1.94 pp` Dev→Test gap) across 5 fixed seeds on a per-subset class-stratified, recording-disjoint `75/10/15` split (`2,429 / 324 / 487`) — surpassing the 2016 Challenge 1st-place score (`86.02%` MAcc), every 2D-CNN-only baseline, and the 3-CNN ensemble (`MFCC_LOG-MEL_MEL`, `3,473` params, `86.30%` MAcc) with 44% fewer parameters.
 - **Consistent SSM Gains:** The **Top-4 combinations out of all 15** include the 674-parameter `SSM` branch. Individual seeds reach up to **90.14% Test MAcc** (`91.99%` Acc) on `SSM_MFCC_LOG-MEL`.
 - **Zero Branch Collapse (LOMO Audit):** Deleting `SSM` from `SSM_MFCC` drops Test Accuracy by **−5.05 pp** and MAcc by **−3.99 pp**; deleting `MFCC` drops Accuracy by **−4.27 pp** and MAcc by **−10.18 pp**. Without hospital metadata, the 6-unit Gated MLP router shifts trust dynamically by acoustic domain (assigning `0.593` and `0.588` weight to `SSM` on gain-shifted `training-b` and `training-d`, versus balanced `~0.50` on `training-a` and `training-c`).
-- **Parameter Efficiency vs. Literature:** `27×` smaller than wearable LEPCNet (`52.67k` params), `25×–34×` smaller than our team's Transformer/Linformer track (`49.9k–67.5k` params), and `1,300×` smaller than AudioFuse (`2.56M` params).
+- **Parameter Efficiency vs. Literature:** `27×` smaller than wearable LEPCNet (`52.67k` params), `25×–34×` smaller than our team's Transformer/Linformer/1D-CNN track (`49.9k–67.5k` params), `163×–815×` smaller than `ResCNN2D V2` (`319.4k` single / `1.60M` 5-fold ensemble), and `1,300×` smaller than AudioFuse (`2.56M` params).
 
 ---
 
@@ -44,6 +44,22 @@ Evaluated on the recording-disjoint, per-subset class-stratified **`75_10_15_spl
 ![5-Seed Held-Out Test Metrics Across All 15 Combinations](images/combos_metrics.png)
 
 ![Parameter and Latency Pareto Frontier](images/efficiency_frontier.png)
+
+### Higher-MAcc Models from Other Team Branches
+
+Other project branches achieved higher MAcc than `SSM_MFCC` (`88.27%`), at the cost of `25×` to `815×` more parameters. *(Splits and decision thresholds differ across branches, so direct comparisons are indicative.)*
+
+| Branch | Model | Params (vs. `SSM_MFCC`) | MAcc (%) | Se (%) | Sp (%) | Protocol |
+|---|---|---:|---:|---:|---:|---|
+| **`Aurelien_SSM` (ours)** | **`SSM_MFCC`** | **1,960 (1×)** | **88.27 ± 0.63** | 89.20 | 87.34 | 5-seed Held-Out Test (`75/10/15`) |
+| `Julien_Transformers` | Transformer (Full, NoPE) | 49,906 (25×) | 89.9 ± 1.5 | 94.0 | 85.7 | 5-fold CV (AUC `95.9%`, Youden; `88.9%` @ 0.5) |
+| `Julien_Transformers` | Transformer (Full, RoPE) | 49,906 (25×) | 89.3 ± 1.6 | 91.9 | 86.8 | 5-fold CV (AUC `95.8%`, Youden; `88.5%` @ 0.5) |
+| `Julien_Transformers` | Transformer (Full, Learned) | 57,442 (29×) | 90.1 ± 1.1 | 93.4 | 86.8 | 5-fold CV (AUC `95.7%`, Youden; `88.9%` @ 0.5) |
+| `Julien_Transformers` | Linformer (NoPE) | 59,954 (31×) | 90.2 ± 1.0 | 94.6 | 85.8 | 5-fold CV (AUC `95.9%`, Youden; `89.3%` @ 0.5) |
+| `Julien_Transformers` | 1D-CNN Baseline | 66,865 (34×) | 92.0 | 93.0 | 90.9 | Held-Out Test (`70/15/15`, Acc `91.4%`) |
+| `Julien_Transformers` | Linformer (Learned) | 67,490 (34×) | 89.9 ± 1.8 | 92.8 | 87.1 | 5-fold CV (AUC `95.6%`, Youden; `88.6%` @ 0.5) |
+| `oualid-cnn2d` | ResCNN2D V2 (single, 5-fold mean) | 319,365 (163×) | 88.8 ± 1.4 | 86.0 | 91.6 | Held-Out Test (`70/15/15`, Acc `90.4%`) |
+| `oualid-cnn2d` | ResCNN2D V2 (5-fold ensemble) | 1,596,825 (815×) | 89.2 | 87.0 | 91.5 | Held-Out Test (`70/15/15`, Acc `90.5%`, AUC `97.4%`; OOF `90.4%`) |
 
 ---
 
