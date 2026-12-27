@@ -1,0 +1,16 @@
+combo,branches,n_seeds,params,ms / rec,dev_MAcc_mean,dev_MAcc_std,dev_acc_mean,dev_loss_mean,test_MAcc_mean,test_MAcc_std,macc_diff_mean,test_acc_mean,test_acc_std,test_Se_mean,test_Se_std,test_Sp_mean,test_Sp_std,test_loss_mean,test_loss_std,best_seed,best_checkpoint
+SSM_MFCC,ssm_raw + cnn_mfcc,5,1960,0.643,90.21,0.61,88.58,0.304,88.27,0.63,-1.94,87.72,1.36,89.2,1.94,87.34,2.09,0.303,0.0631,142,checkpoints/multibranch_hybrid/best_combo_SSM_MFCC.pt
+SSM_MFCC_LOG-MEL,ssm_raw + cnn_mfcc + cnn_log_mel,5,3111,0.854,90.91,0.69,91.17,0.2628,87.58,1.49,-3.33,89.69,1.2,84.0,2.19,91.16,1.11,0.2559,0.0324,442,checkpoints/multibranch_hybrid/best_combo_SSM_MFCC_LOG-MEL.pt
+SSM_MFCC_MEL,ssm_raw + cnn_mfcc + cnn_mel,5,3111,0.839,91.13,0.79,90.43,0.2941,87.4,1.88,-3.73,88.58,1.55,85.4,3.5,89.4,1.83,0.3032,0.0485,142,checkpoints/multibranch_hybrid/best_combo_SSM_MFCC_MEL.pt
+Full_Combination,ssm_raw + cnn_mfcc + cnn_log_mel + cnn_mel,5,4262,1.05,92.1,1.24,92.16,0.2308,87.01,1.73,-5.09,89.73,0.8,82.4,4.5,91.63,1.55,0.2648,0.0199,442,checkpoints/multibranch_hybrid/best_combo_Full_Combination.pt
+MFCC_LOG-MEL,cnn_mfcc + cnn_log_mel,5,2322,0.417,90.4,0.58,89.07,0.2914,86.53,1.28,-3.87,87.31,1.46,85.2,3.31,87.85,2.26,0.2998,0.0569,142,checkpoints/multibranch_hybrid/best_combo_MFCC_LOG-MEL.pt
+SSM_MEL,ssm_raw + cnn_mel,5,1960,0.62,91.25,0.26,90.25,0.2851,86.44,1.2,-4.81,86.82,1.41,85.8,4.62,87.08,2.78,0.3238,0.0445,342,checkpoints/multibranch_hybrid/best_combo_SSM_MEL.pt
+MFCC_LOG-MEL_MEL,cnn_mfcc + cnn_log_mel + cnn_mel,5,3473,0.613,90.51,1.18,87.41,0.287,86.3,1.12,-4.21,85.17,2.46,88.2,1.94,84.39,3.49,0.3104,0.0425,42,checkpoints/multibranch_hybrid/best_combo_MFCC_LOG-MEL_MEL.pt
+MFCC_MEL,cnn_mfcc + cnn_mel,5,2322,0.404,90.36,0.83,88.27,0.3094,86.24,0.87,-4.12,86.73,1.31,85.4,3.61,87.08,2.45,0.3273,0.0559,42,checkpoints/multibranch_hybrid/best_combo_MFCC_MEL.pt
+SSM_LOG-MEL_MEL,ssm_raw + cnn_log_mel + cnn_mel,5,3111,0.827,89.83,0.3,90.37,0.2563,86.15,1.61,-3.68,88.13,1.12,82.8,3.87,89.51,1.72,0.2877,0.0312,442,checkpoints/multibranch_hybrid/best_combo_SSM_LOG-MEL_MEL.pt
+MEL,cnn_mel,5,1012,0.188,88.47,0.33,85.8,0.3463,85.61,1.4,-2.86,83.49,1.8,89.2,5.71,82.02,3.55,0.3658,0.0422,42,checkpoints/multibranch_hybrid/best_combo_MEL.pt
+MFCC,cnn_mfcc,5,1012,0.204,90.51,1.49,87.22,0.2936,85.46,1.48,-5.05,84.44,2.89,87.2,4.31,83.72,4.42,0.3098,0.0371,142,checkpoints/multibranch_hybrid/best_combo_MFCC.pt
+SSM_LOG-MEL,ssm_raw + cnn_log_mel,5,1960,0.633,90.67,1.2,89.69,0.2722,85.0,1.08,-5.67,87.35,1.01,81.0,4.56,88.99,2.44,0.2757,0.0359,142,checkpoints/multibranch_hybrid/best_combo_SSM_LOG-MEL.pt
+LOG-MEL_MEL,cnn_log_mel + cnn_mel,5,2322,0.396,89.86,0.56,88.95,0.2634,84.88,2.3,-4.98,86.57,2.93,82.0,5.93,87.75,4.48,0.2803,0.0339,442,checkpoints/multibranch_hybrid/best_combo_LOG-MEL_MEL.pt
+LOG-MEL,cnn_log_mel,5,1012,0.199,89.51,1.47,87.28,0.294,84.87,1.58,-4.64,86.33,2.97,82.4,6.59,87.34,5.16,0.2901,0.05,142,checkpoints/multibranch_hybrid/best_combo_LOG-MEL.pt
+SSM,ssm_raw,5,674,0.412,88.05,0.91,86.42,0.3194,83.83,1.23,-4.22,84.31,1.48,83.0,3.85,84.65,2.54,0.3411,0.0367,42,checkpoints/multibranch_hybrid/best_combo_SSM.pt
