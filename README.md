@@ -25,7 +25,7 @@ Other project branches achieved higher MAcc than `SSM_MFCC` (`88.27%`), at the c
 
 | Branch | Model | Params (vs. `SSM_MFCC`) | MAcc (%) | Se (%) | Sp (%) | Protocol |
 |---|---|---:|---:|---:|---:|---|
-| **`Aurelien_SSM` (ours)** | **`SSM_MFCC`** | **1,960 (1×)** | **88.27 ± 0.63** | 89.20 | 87.34 | 5-seed Held-Out Test (`75/10/15`) |
+| **`Aurelien_SSM`** | **`SSM_MFCC`** | **1,960 (1×)** | **88.27 ± 0.63** | 89.20 | 87.34 | 5-seed Held-Out Test (`75/10/15`) |
 | `Julien_Transformers` | Transformer (Full, NoPE) | 49,906 (25×) | 89.9 ± 1.5 | 94.0 | 85.7 | 5-fold CV (AUC `95.9%`, Youden; `88.9%` @ 0.5) |
 | `Julien_Transformers` | Transformer (Full, RoPE) | 49,906 (25×) | 89.3 ± 1.6 | 91.9 | 86.8 | 5-fold CV (AUC `95.8%`, Youden; `88.5%` @ 0.5) |
 | `Julien_Transformers` | Transformer (Full, Learned) | 57,442 (29×) | 90.1 ± 1.1 | 93.4 | 86.8 | 5-fold CV (AUC `95.7%`, Youden; `88.9%` @ 0.5) |
@@ -85,7 +85,7 @@ Evaluated on the recording-disjoint, per-subset class-stratified **`75_10_15_spl
 .
 ├── Enhancing Hybrid CNN Architectures with State Space Model for Phonocardiogram Classification.ipynb
 ├── run_from_cli.sh                     # Headless notebook execution script
-├── requirements.txt                    # Python dependencies (in addition to PyTorch & TorchAudio)
+├── requirements.txt                    # Python dependencies
 ├── docs/
 │   ├── Enhancing Hybrid CNN Architectures with a State Space Model for Phonocardiogram Classification.pdf
 │   └── Enhancing Hybrid CNN Architectures with a State Space Model for Phonocardiogram Classification.tex
